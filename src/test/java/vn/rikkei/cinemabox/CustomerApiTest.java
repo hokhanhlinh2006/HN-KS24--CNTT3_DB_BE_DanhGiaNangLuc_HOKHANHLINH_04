@@ -100,7 +100,7 @@ class CustomerApiTest {
                         .content(body))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status").value(400))
-                .andExpect(jsonPath("$.error").value("VALIDATION_ERROR"))
+                .andExpect(jsonPath("$.error").value("VALIDATION_FAILED"))
                 .andExpect(jsonPath("$.details[*].field", hasItem("fullName")))
                 .andExpect(jsonPath("$.details[*].field", hasItem("email")))
                 .andExpect(jsonPath("$.details[*].field", hasItem("phone")))
